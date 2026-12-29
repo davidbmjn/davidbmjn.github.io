@@ -24,7 +24,7 @@ async function boot() {
   if (r.status === 404) return show("setup"); if (!r.ok) return show("offline");
   text = await r.text(); file = JSON.parse(text); lock = file.lock;
   const s = mem.get(sessionStorage, "travel-key");
-  if (s) try { key = await vault.restore(s); await load(); return enter(); } catch { mem.set(sessionStorage, "travel-key", null); }
+  if (s) try { key = await vault.restore(s); await load(); return await enter(); } catch { mem.set(sessionStorage, "travel-key", null); }
   show("lock"); $("#password").focus();
 }
 $("#lock").addEventListener("submit", async e => {

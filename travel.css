@@ -19,17 +19,11 @@
 .pins .left span{left:auto;right:12px}.pins .mute span{visibility:hidden}.pins a:hover,.pins a:focus-visible{z-index:2}.pins a:hover span,.pins a:focus-visible span{visibility:visible;color:var(--bg);background:var(--ink)}
 .zoom{display:flex;gap:.5rem;justify-content:center;margin-top:1rem;max-width:none}.zoom button{width:2.75rem;height:2.75rem;padding:0;font-size:1.3rem;line-height:1}
 #places{list-style:none;margin:0 0 1.4rem;padding:0}#places li{border-bottom:1px solid var(--line);padding:.45rem 0}
-#form h3,#wform h3{font:400 1.7rem/1.2 "Libre Caslon Display",Georgia,serif;color:var(--blue);margin-top:0}#hits{list-style:none;margin:.3rem 0 0;padding:0;max-height:17rem;overflow:auto}
+#form h3{font:400 1.7rem/1.2 "Libre Caslon Display",Georgia,serif;color:var(--blue);margin-top:0}#hits{list-style:none;margin:.3rem 0 0;padding:0;max-height:17rem;overflow:auto}
 #hits button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.4rem .7rem}#where{margin-top:.5rem;font-size:1rem}
 #thumbs{display:grid;gap:1rem;margin:1rem 0}#thumbs figure{display:grid;grid-template-columns:6rem 1fr;gap:.8rem;margin:0}#thumbs img{width:6rem;height:6rem;object-fit:cover}#thumbs button{margin:.5rem .5rem 0 0;padding:.15rem .6rem;font-size:.95rem}
-#facts,#wfacts{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.2rem;margin:0 0 1.5rem}#facts dt,#wfacts dt{color:var(--soft)}#facts dd,#wfacts dd{margin:0}
+#facts{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.2rem;margin:0 0 1.5rem}#facts dt{color:var(--soft)}#facts dd{margin:0}
 #photos{columns:22rem 2;column-gap:1.4rem;margin:2.2rem 0}#photos figure{break-inside:avoid;margin:0 0 1.4rem;max-width:none}#photos img{display:block;width:100%;height:auto;background:#f1ecdf}figcaption{color:var(--soft);font-size:1rem;margin-top:.35rem}
 #savebar{position:sticky;bottom:0;z-index:3;margin-top:2.5rem;padding:1rem 0;border-top:1px solid var(--line);background:var(--bg);max-height:100vh;overflow:auto}#savebar .row{margin:0}#token{max-width:34rem}#token ol{padding-left:1.2rem}#token li{margin:.4rem 0}#status{margin-top:1rem}
-#wform{max-width:44rem;padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--line)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
-#wall{columns:19rem 3;column-gap:clamp(1.5rem,4vw,3.2rem);margin-top:2rem}#wall a{display:block;break-inside:avoid;text-decoration:none;margin-bottom:clamp(2rem,5vw,3.4rem)}#wall figure{margin:0;max-width:none}
-#wall img,#wphotos img{display:block;width:100%;height:auto;background:#f1ecdf}#wall figcaption{margin-top:.7rem}#wall b{display:block;font:400 1.55rem/1.2 "Libre Caslon Display",Georgia,serif;color:var(--blue)}#wall a:hover b{text-decoration:underline;text-decoration-thickness:1px}
-.work{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(15rem,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:start;margin-top:1.5rem}.work h1{margin-top:0}#wphotos figure{margin:0 0 1.6rem;max-width:none}
-.between{justify-content:space-between;margin-top:2rem}#w-next{margin-left:auto}#w-prev::before{content:"Previous: "}#w-next::before{content:"Next: "}
-@media (min-width:56.01rem){#wphotos img{max-height:88vh;width:auto;max-width:100%}}
 @media (min-width:56.01rem){.view{position:sticky;top:1rem}}
-@media (max-width:56rem){.work{grid-template-columns:1fr;gap:1.2rem}.cols{grid-template-columns:1fr}.view{max-width:34rem;width:100%;margin-inline:auto}}
+@media (max-width:56rem){.cols{grid-template-columns:1fr}.view{max-width:34rem;width:100%;margin-inline:auto}}
