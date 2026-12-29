@@ -70,16 +70,31 @@ $("#add").addEventListener("click", () => openForm(null));
 function openForm(p) {
   editing = true; draft = p ? structuredClone(p) : { id: vault.id(), name: "", country: "", lat: null, lon: null, when: "", who: "", text: "", photos: [] }; draft.isNew = !p; bar();
   const f = $("#form"); f.hidden = false; $("#f-title").textContent = p ? `Edit ${p.name}` : "Add a place"; for (const k of ["name", "when", "who", "text"]) f.elements[k].value = draft[k]; say($("#form .error"), ""); $("#remove").hidden = !p;
-  map.pick(draft.lat == null ? null : [draft.lon, draft.lat]); if (draft.lat != null) map.fly(draft.lon, draft.lat); where(); thumbs(); $("#hits").replaceChildren(); $("#add").hidden = true; f.scrollIntoView({ block: "nearest" }); f.elements.name.focus({ preventScroll: true });
+  map.pick(draft.lat == null ? null : [draft.lon, draft.lat]); if (draft.lat != null) map.fly(draft.lon, draft.lat); where(); thumbs(); $("#hits").replaceChildren(); $("#nohit").hidden = true; $("#add").hidden = true; f.scrollIntoView({ block: "nearest" }); f.elements.name.focus({ preventScroll: true });
   cities ||= fetch("data/cities.json").then(r => r.json()).then(c => c.map(x => [...x, plain(x[0])])).catch(() => { cities = null; return []; });
 }
 function closeForm() { if (!draft) return; draft = null; $("#form").hidden = true; $("#add").hidden = false; map.pick(null); }
 const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").toLowerCase(), region = new Intl.DisplayNames(["en"], { type: "region" });
 const where = () => { $("#where").textContent = draft.lat == null ? "No position yet. Choose a suggestion or click the globe." : `Position: ${Math.abs(draft.lat).toFixed(2)}° ${draft.lat < 0 ? "S" : "N"}, ${Math.abs(draft.lon).toFixed(2)}° ${draft.lon < 0 ? "W" : "E"}. Click the globe to move it.`; };
 function place(lat, lon, fly) { draft.lat = +lat.toFixed(3); draft.lon = +lon.toFixed(3); map.pick([draft.lon, draft.lat]); if (fly) map.fly(lon, lat, 4); where(); }
+const STATES = Object.fromEntries("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming".split("|").map(s => [s.slice(0, 2), s.slice(3)]));
+const german = new Intl.DisplayNames(["de"], { type: "region" }), area = new Map();
+const areaOf = c => { const k = c[1] + c[4]; if (!area.has(k)) area.set(k, [c[4], STATES[c[4]], c[1], region.of(c[1]), german.of(c[1]), c[1] === "US" ? "usa" : c[1] === "GB" ? "uk england scotland wales" : ""].filter(Boolean).flatMap(s => plain(s).split(/[\s-]+/))); return area.get(k); };
+/** "jackson wyoming", "jackson, wy" and "jackson usa" all work: words after the name may be a state or country. */
+function search(list, input) {
+  const words = plain(input).split(/[\s,]+/).filter(Boolean), full = words.join(" "), exact = [], starts = [], within = [];
+  if (full.length < 2) return [];
+  for (const c of list) {
+    const n = c[5].replace(/,/g, "");
+    if (n === full) { exact.push(c); continue; } if (n.startsWith(full)) { starts.push(c); continue; }
+    for (let i = words.length - 1; i > 0; i--) { const name = words.slice(0, i).join(" "); if ((n === name || (i === 1 ? n.split(" ")[0] === name : n.startsWith(name))) && words.slice(i).every(w => areaOf(c).some(a => a.startsWith(w)))) { within.push(c); break; } }
+  }
+  return [...exact, ...starts, ...within].slice(0, 12);
+}
 $("#form").elements.name.addEventListener("input", async e => {
-  const q = plain(e.target.value.trim()), list = q.length > 1 ? await cities || [] : []; if (!draft || q !== plain(e.target.value.trim())) return;
-  $("#hits").replaceChildren(...list.filter(c => c[5].startsWith(q)).slice(0, 6).map(c => { const b = el("button", { type: "button", textContent: [c[0], c[4], region.of(c[1])].filter(Boolean).join(", ") }); b.onclick = () => { e.target.value = c[0]; $("#hits").replaceChildren(); place(c[2], c[3], true); $("#form").elements.when.focus(); }; return el("li", {}, b); }));
+  const q = e.target.value, list = await cities || []; if (!draft || q !== e.target.value) return; let found = search(list, q); if (!found.length) found = search(list, plain(q).replace(/([aou])e/g, "$1"));   // Muenster finds Münster
+  $("#nohit").hidden = !!found.length || plain(q.trim()).length < 3 || !list.length;
+  $("#hits").replaceChildren(...found.map(c => { const b = el("button", { type: "button", textContent: [c[0], STATES[c[4]] || c[4], region.of(c[1])].filter(Boolean).join(", ") }); b.onclick = () => { e.target.value = c[0]; $("#hits").replaceChildren(); place(c[2], c[3], true); $("#form").elements.when.focus(); }; return el("li", {}, b); }));
 });
 async function shrink(f) {                        // redrawing also removes the location stored in the photo
   const bmp = await createImageBitmap(f), k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k), c = el("canvas", { width: w, height: h });
