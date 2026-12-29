@@ -61,11 +61,11 @@ def trumpet(x, y, s, ang):
     for off, b, L, W in ((-.13, -2.5, 122, 30), (.13, 2.5, 122, 30), (0, .5, 100, 34)): blade(x, y, ang + off, L * s, W * s, b, PAPER, BLUE, 1.6 * s, peak=.6, base=.36, power=4.2, veins=2)
 def bud(x, y, s, ang):
     blade(x, y, ang, 88 * s, 21 * s, .12, PAPER, BLUE, 1.6 * s, peak=.6, base=.3, veins=1)
-def plant(x, h, lean, heads, s=1.0, nleaf=12):
-    a0 = -math.pi / 2 + lean * .3; st = spine(x, 404, a0, h, lean, n=24, power=1.3)
+def plant(x, h, lean, heads, s=1.0, nleaf=8):
+    a0 = -math.pi / 2 + lean * .3; h *= .56; st = spine(x, 404, a0, h, lean, n=24, power=1.3)
     for i in range(nleaf):                      # leaves first, so that the stem and the flowers lie on top
         t = .06 + .76 * i / nleaf; k = int(t * 24); px, py, pa = st[k]; sd = 1 if i % 2 else -1
-        L = (118 - 62 * t) * s * R.uniform(.72, 1.2); blade(px, py, pa + sd * R.uniform(.5, .78), L, R.uniform(15, 19) * s, sd * R.uniform(.55, 1.15), BLUE, PAPER, 1.1, peak=.42, base=.35)
+        L = (104 - 50 * t) * s * R.uniform(.72, 1.2); blade(px, py, pa + sd * R.uniform(.5, .78), L, R.uniform(15, 19) * s, sd * R.uniform(.55, 1.15), BLUE, PAPER, 1.1, peak=.42, base=.35)
     out.append(f'<path d="{smooth([p[:2] for p in st])}" fill="none" stroke="{PAPER}" stroke-width="{7.2*s:.1f}"/><path d="{smooth([p[:2] for p in st])}" fill="none" stroke="{BLUE}" stroke-width="{4.8*s:.1f}" stroke-linecap="round"/>')
     for kind, back, da, L, sz, *rot in heads:
         px, py, pa = st[-1 - back]; q = spine(px, py, pa + da * .55, L * s, da * .75, n=8)
@@ -82,5 +82,5 @@ plants = [
  (906, 172, -.08, [(B, 0, -.15, 16, .9), (B, 1, .85, 24, .85)], .92), (1062, 256, .05, [(T, 0, -1.05, 24, .95), (B, 1, .7, 28, .9)], 1),
  (1226, 290, .03, [(B, 3, -1.0, 30, .9), (T, 1, 1.25, 34, .97), (O, 0, -.2, 14, 1, .15)], 1), (1384, 176, .06, [(B, 0, .15, 16, .95), (B, 1, -.8, 24, .85)], .92)]
 for q in sorted(plants, key=lambda q: -q[1]): plant(*q)
-svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400">{"".join(out)}</svg>'
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 128 1440 272">{"".join(out)}</svg>'
 open("img/lilies.svg", "w").write(svg); print(len(svg))
