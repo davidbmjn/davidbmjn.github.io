@@ -13,7 +13,7 @@
 </head>
 <body class="page travel">
 <div class="wrap">
-<nav class="top" aria-label="Pages"><a class="home" href="./"><img src="img/lily.svg" alt="" width="156" height="200">David Baumjohann</a></nav>
+<nav class="top" aria-label="Pages"><a class="home" href="./"><img src="img/lily.svg" alt="" width="156" height="200">David Baumjohann</a><a id="nav-map" class="unlocked" href="#/" hidden>Travel</a><a id="nav-art" class="unlocked" href="#/art" hidden>Art</a></nav>
 <main>
   <noscript><p>This page needs JavaScript to decrypt its content.</p></noscript>
 
@@ -27,14 +27,14 @@
   </form>
 
   <form id="setup" class="card" data-view="setup" hidden>
-    <h1>Set up your travel map</h1>
+    <h1>Set up your private pages</h1>
     <p>Choose the password that opens this page. It never leaves your browser, so nobody can reset it for you. Keep it in your password manager.</p>
     <label for="new1">New password</label>
     <input id="new1" type="password" autocomplete="new-password" required>
     <label for="new2">Repeat the password</label>
     <input id="new2" type="password" autocomplete="new-password" required>
     <p class="error" role="alert" hidden></p>
-    <button class="main">Create map</button>
+    <button class="main">Create pages</button>
   </form>
 
   <p data-view="offline" hidden>Couldn't load this page. Check your connection and reload.</p>
@@ -52,7 +52,7 @@
         <ul id="places"></ul>
         <button id="add" class="main edit-only" type="button" hidden>Add a place</button>
         <form id="form" hidden novalidate>
-          <h3 id="f-title">Add a place</h3>
+          <h3>Add a place</h3>
           <label>Name <input name="name" autocomplete="off"></label>
           <ul id="hits"></ul>
           <p id="nohit" class="soft" hidden>Not in the list. Keep the name and click its position on the globe. Zoom in first with +.</p>
@@ -60,16 +60,52 @@
           <label>When <input name="when" placeholder="October 2026" autocomplete="off"></label>
           <label>With <input name="who" autocomplete="off"></label>
           <label>What I did there <textarea name="text" rows="6"></textarea></label>
-          <label class="file">Photos <input id="files" type="file" accept="image/*" multiple></label>
-          <p id="busy" class="soft" role="status" hidden></p>
-          <div id="thumbs"></div>
+          <div class="slot"><div id="photo-part">
+            <label class="file">Photos <input id="files" type="file" accept="image/*" multiple></label>
+            <p id="busy" class="soft" role="status" hidden></p>
+            <div id="thumbs"></div>
+          </div></div>
           <p class="error" role="alert" hidden></p>
-          <p class="row"><button class="main">Done</button><button id="cancel" type="button">Cancel</button><button id="remove" type="button">Remove place</button></p>
+          <p class="row"><button class="main">Done</button><button class="cancel" type="button">Cancel</button><button class="remove" type="button">Remove place</button></p>
         </form>
       </div>
     </div>
-    <p class="row tools"><button id="edit" type="button">Edit</button><button id="lockup" type="button">Lock</button></p>
   </div>
+
+  <div data-view="art" hidden>
+    <h1>Art</h1>
+    <p id="nowork" class="soft" hidden>No works yet. Add the first one.</p>
+    <button id="wadd" class="main edit-only" type="button" hidden>Add a work</button>
+    <form id="wform" hidden novalidate>
+      <h3>Add a work</h3>
+      <label>Title <input name="name" autocomplete="off"></label>
+      <div class="pair">
+        <label>Year <input name="year" inputmode="numeric" placeholder="2026" autocomplete="off"></label>
+        <label>Technique <input name="technique" autocomplete="off"></label>
+        <label>Size <input name="size" placeholder="20 × 30 cm" autocomplete="off"></label>
+        <label>Edition <input name="edition" placeholder="3 of 10" autocomplete="off"></label>
+      </div>
+      <label>About this work <textarea name="text" rows="5"></textarea></label>
+      <div class="slot"></div>
+      <p class="error" role="alert" hidden></p>
+      <p class="row"><button class="main">Done</button><button class="cancel" type="button">Cancel</button><button class="remove" type="button">Remove work</button></p>
+    </form>
+    <div id="wall"></div>
+  </div>
+
+  <article data-view="work" hidden>
+    <p><a href="#/art">All works</a></p>
+    <div class="work">
+      <div id="wphotos"></div>
+      <div>
+        <h1 id="w-name"></h1>
+        <dl id="wfacts"></dl>
+        <div id="w-text"></div>
+        <p class="edit-only" hidden><button id="w-edit" type="button">Edit this work</button></p>
+      </div>
+    </div>
+    <nav class="row between" aria-label="Other works"><a id="w-prev"></a><a id="w-next"></a></nav>
+  </article>
 
   <article data-view="place" hidden>
     <p><a href="#/">All places</a></p>
@@ -79,6 +115,8 @@
     <div id="photos"></div>
     <p class="edit-only" hidden><button id="p-edit" type="button">Edit this place</button></p>
   </article>
+
+  <p class="row tools unlocked" hidden><button id="edit" type="button">Edit</button><button id="lockup" type="button">Lock</button></p>
 
   <section id="savebar" hidden>
     <p class="row"><span>You have changes that are only in this browser.</span><button id="save" class="main" type="button">Save to website</button></p>
