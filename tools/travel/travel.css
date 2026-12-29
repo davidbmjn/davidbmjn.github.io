@@ -33,3 +33,7 @@
 @media (min-width:56.01rem){#wphotos img{max-height:88vh;width:auto;max-width:100%}}
 @media (min-width:56.01rem){.view{position:sticky;top:1rem}}
 @media (max-width:56rem){.work{grid-template-columns:1fr;gap:1.2rem}.cols{grid-template-columns:1fr}.view{max-width:34rem;width:100%;margin-inline:auto}}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,6vw,5rem);max-width:52rem;margin-top:clamp(1.5rem,4vw,3rem)}
+.doors a{display:block;text-decoration:none;text-align:center}.doors img{display:block;height:clamp(8.5rem,30vw,19rem);width:auto;max-width:100%;margin:0 auto 1.3rem;object-fit:contain}
+.doors b{display:block;font:400 clamp(1.8rem,5vw,2.8rem)/1.15 "Libre Caslon Display",Georgia,serif;color:var(--blue)}.doors a:hover b{text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:36rem){.travel .home{width:100%}}

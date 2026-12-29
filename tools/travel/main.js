@@ -36,25 +36,27 @@ $("#lock").addEventListener("submit", async e => {
 $("#setup").addEventListener("submit", async e => {
   e.preventDefault(); const a = $("#new1").value, m = $("#setup .error");
   if (a.length < 14) return say(m, "Use at least 14 characters, for example four random words."); if (a !== $("#new2").value) return say(m, "The two passwords are different. Type them again.");
-  const b = $("#setup button"); b.disabled = true; ({ key, lock } = await vault.create(a)); data = { places: [], works: [] }; $("#new1").value = $("#new2").value = ""; b.disabled = false; dirty = true; await enter(); setEdit(true);
+  const b = $("#setup button"); b.disabled = true; ({ key, lock } = await vault.create(a)); data = { places: [], works: [] }; $("#new1").value = $("#new2").value = ""; b.disabled = false; dirty = true; await enter();
 });
 async function enter() {
-  mem.set(sessionStorage, "travel-key", await vault.keep(key)); document.querySelectorAll(".unlocked").forEach(e => { e.hidden = false; }); show("map");
+  mem.set(sessionStorage, "travel-key", await vault.keep(key)); document.querySelectorAll(".unlocked").forEach(e => { e.hidden = false; });
   map ||= globe($("#globe"), ll => { if (draft?.kind === "place") place(ll[1], ll[0]); }); map.set(data.places); map.home(); route();
 }
 $("#lockup").addEventListener("click", () => { if (dirty && !confirm("You have changes that are not saved yet. Lock anyway?")) return; dirty = false; mem.set(sessionStorage, "travel-key", null); history.replaceState(null, "", location.pathname); location.reload(); });
 
 function route() {
   if (!data) return; const id = location.hash.slice(2), art = id === "art" || id.startsWith("art/"), p = data.places.find(q => q.id === id), w = art && data.works.find(q => q.id === id.slice(4));
-  closeForm(); for (const [n, on] of [["#nav-map", !art], ["#nav-art", art]]) on ? $(n).setAttribute("aria-current", "page") : $(n).removeAttribute("aria-current"); document.title = `${(p || w)?.name || (art ? "Art" : "Travel")} | David Baumjohann`;
-  if (p) { show("place"); drawPlace(p); scrollTo(0, 0); } else if (w) { show("work"); drawWork(w); scrollTo(0, 0); } else if (art) { show("art"); drawArt(); } else { show("map"); drawMap(); }
+  closeForm(); const home = !art && !p && id !== "travel"; for (const [n, on] of [["#nav-home", home], ["#nav-map", !art && !home], ["#nav-art", art]]) on ? $(n).setAttribute("aria-current", "page") : $(n).removeAttribute("aria-current"); document.title = `${(p || w)?.name || (art ? "Art" : id === "travel" ? "Travel" : "Behind the lily")} | David Baumjohann`;
+  if (p) { show("place"); drawPlace(p); scrollTo(0, 0); } else if (w) { show("work"); drawWork(w); scrollTo(0, 0); } else if (art) { show("art"); drawArt(); } else if (id === "travel") { show("map"); drawMap(); } else { show("home"); drawHome(); }
 }
-addEventListener("hashchange", route);
+addEventListener("hashchange", () => { if ($("#status").textContent.startsWith("Saved")) say($("#status"), ""); route(); });
+const count = (n, one, many) => n ? `${n} ${n === 1 ? one : many}` : "Nothing here yet";
+function drawHome() { $("#n-places").textContent = count(data.places.length, "place", "places"); $("#n-works").textContent = count(data.works.length, "work", "works"); bar(); }
 function drawMap() {
   map.set(byName()); $("#places").replaceChildren(...byName().map(p => el("li", {}, el("a", { href: "#/" + p.id, textContent: p.name }), p.when ? el("span", { className: "soft", textContent: " " + p.when }) : null)));
   $("#none").hidden = !!data.places.length; bar();
 }
-function bar() { document.querySelectorAll(".edit-only").forEach(e => { e.hidden = !editing; }); $("#edit").textContent = editing ? "Stop editing" : "Edit"; $("#savebar").hidden = !dirty || !!draft; }
+function bar() { document.querySelectorAll(".edit-only").forEach(e => { e.hidden = !editing; }); $("#edit").textContent = editing ? "Stop editing" : "Edit"; $("#edit").hidden = !$("[data-view=home]").hidden; $("#savebar").hidden = !dirty || !!draft; }
 function setEdit(on) { editing = on; if (!on) closeForm(); route(); }
 $("#edit").addEventListener("click", () => setEdit(!editing));
 
@@ -73,7 +75,7 @@ function drawPlace(p) {
   bar(); $("#p-name").textContent = p.name; const f = $("#facts"); f.replaceChildren();
   for (const [k, v] of [["When", p.when], ["With", p.who]]) if (v) f.append(el("dt", { textContent: k }), el("dd", { textContent: v }));
   $("#p-text").replaceChildren(...(p.text || "").split(/\n\s*\n/).filter(Boolean).map(t => el("p", { textContent: t }))); $("#photos").replaceChildren(...p.photos.map(x => photo(x)));
-  $("#p-edit").onclick = () => editFrom("#/", p, "place");
+  $("#p-edit").onclick = () => editFrom("#/travel", p, "place");
 }
 // Go back to the overview first, then open the form there.
 function editFrom(hash, p, kind) { addEventListener("hashchange", () => openForm(p, kind), { once: true }); location.hash = hash; }
