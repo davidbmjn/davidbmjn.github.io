@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Travel | David Baumjohann</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="travel.css">
+</head>
+<body class="page travel">
+<div class="wrap">
+<nav class="top" aria-label="Pages"><a class="home" href="./"><img src="img/lily.svg" alt="" width="156" height="200">David Baumjohann</a></nav>
+<main>
+  <noscript><p>This page needs JavaScript to decrypt its content.</p></noscript>
+
+  <form id="lock" class="card" data-view="lock" hidden>
+    <h1>Behind the lily</h1>
+    <p>This part is private. Enter the password David gave you.</p>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <p class="error" role="alert" hidden></p>
+    <button class="main">Open</button>
+  </form>
+
+  <form id="setup" class="card" data-view="setup" hidden>
+    <h1>Set up your travel map</h1>
+    <p>Choose the password that opens this page. It never leaves your browser, so nobody can reset it for you. Keep it in your password manager.</p>
+    <label for="new1">New password</label>
+    <input id="new1" type="password" autocomplete="new-password" required>
+    <label for="new2">Repeat the password</label>
+    <input id="new2" type="password" autocomplete="new-password" required>
+    <p class="error" role="alert" hidden></p>
+    <button class="main">Create map</button>
+  </form>
+
+  <p data-view="offline" hidden>Couldn't load this page. Check your connection and reload.</p>
+
+  <div data-view="map" hidden>
+    <h1>Travel</h1>
+    <div class="cols">
+      <div class="view">
+        <div id="globe"><canvas tabindex="0" role="img" aria-label="Globe with the places David has visited. Turn it with the arrow keys. All places are also in the list."></canvas><div class="pins"></div><i class="pick" hidden></i></div>
+        <p class="zoom"><button id="out" type="button" aria-label="Zoom out">−</button><button id="in" type="button" aria-label="Zoom in">+</button></p>
+      </div>
+      <div class="side">
+        <h2>Places</h2>
+        <p id="none" class="soft" hidden>No places yet. Add the first one.</p>
+        <ul id="places"></ul>
+        <button id="add" class="main edit-only" type="button" hidden>Add a place</button>
+        <form id="form" hidden novalidate>
+          <h3 id="f-title">Add a place</h3>
+          <label>Name <input name="name" autocomplete="off"></label>
+          <ul id="hits"></ul>
+          <p id="where" class="soft"></p>
+          <label>When <input name="when" placeholder="October 2026" autocomplete="off"></label>
+          <label>With <input name="who" autocomplete="off"></label>
+          <label>What I did there <textarea name="text" rows="6"></textarea></label>
+          <label class="file">Photos <input id="files" type="file" accept="image/*" multiple></label>
+          <p id="busy" class="soft" role="status" hidden></p>
+          <div id="thumbs"></div>
+          <p class="error" role="alert" hidden></p>
+          <p class="row"><button class="main">Done</button><button id="cancel" type="button">Cancel</button><button id="remove" type="button">Remove place</button></p>
+        </form>
+      </div>
+    </div>
+    <p class="row tools"><button id="edit" type="button">Edit</button><button id="lockup" type="button">Lock</button></p>
+  </div>
+
+  <article data-view="place" hidden>
+    <p><a href="#/">All places</a></p>
+    <h1 id="p-name"></h1>
+    <dl id="facts"></dl>
+    <div id="p-text"></div>
+    <div id="photos"></div>
+    <p class="edit-only" hidden><button id="p-edit" type="button">Edit this place</button></p>
+  </article>
+
+  <section id="savebar" hidden>
+    <p class="row"><span>You have changes that are only in this browser.</span><button id="save" class="main" type="button">Save to website</button></p>
+    <form id="token" hidden>
+      <h2>Connect to GitHub once</h2>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=Travel+page&amp;description=Saves+the+private+travel+page&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Create an access key on GitHub</a>.</li>
+        <li>Under “Repository access” choose “Only select repositories” and pick <b>davidbmjn.github.io</b>.</li>
+        <li>Generate the token, copy it and paste it here. Don't share it with anyone.</li>
+      </ol>
+      <label for="tok">Access key</label>
+      <input id="tok" type="password" autocomplete="off">
+      <label class="check"><input id="remember" type="checkbox"> Remember it on this device</label>
+      <button class="main">Save to website</button>
+    </form>
+  </section>
+  <p id="status" role="status" hidden></p>
+</main>
+</div>
+<footer><div class="wrap"><span class="soft">Map data: Natural Earth. Place names: GeoNames, CC BY 4.0.</span><a href="impressum.html">Impressum &amp; Datenschutz</a></div></footer>
+<script src="js/travel.js" type="module"></script>
+</body>
+</html>

@@ -7,3 +7,5 @@ The lily in `img/lily.svg` and `img/pattern.svg` is traced from a hand-made prin
 `tools/lilies.py` draws the row of lilies on the home page, `tools/charts.py` draws the charts in `fed-challenge.html`. Both write plain SVG.
 
 `archive/` keeps a pattern that is not in use at the moment: the lily mark growing until it merges into solid blue.
+
+`travel.html` is a private page. Its content in `private/` is encrypted in the browser (AES-256-GCM, key from the password with PBKDF2). Source: `tools/travel/`, bundled with esbuild into `js/travel.js` together with d3-geo and topojson-client (ISC licence). Map data: Natural Earth via world-atlas. Place names: GeoNames, CC BY 4.0.

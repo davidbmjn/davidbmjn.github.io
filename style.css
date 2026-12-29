@@ -35,7 +35,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 blockquote{border-top:1px solid var(--line);margin:0;padding:clamp(2.6rem,7vw,5rem) 0 clamp(1.5rem,4vw,2.5rem)}
 blockquote p{font:400 clamp(1.7rem,3.9vw,2.6rem)/1.25 "Libre Caslon Display",Georgia,serif;color:var(--blue);max-width:24em;margin:0 0 1rem;text-wrap:balance}
 blockquote footer{border:0;color:var(--soft)}
-.field{display:block;width:100%;height:clamp(9.6rem,18.9vw,24rem);object-fit:cover;object-position:51.5% bottom}
+.field{display:flex;justify-content:flex-end;overflow:hidden}
+.field div{position:relative;flex:none;width:max(100%,51rem)}.field img{display:block;width:100%;height:auto}
+.field a{position:absolute;left:80%;width:10.6%;top:0;bottom:0}
 .field+footer{border-top:2px solid var(--blue)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.5rem;padding-block:1.4rem}
 .home{display:flex;align-items:center;gap:.6rem;margin-right:auto;font:400 1.5rem/1 "Libre Caslon Display",Georgia,serif;color:var(--blue);text-decoration:none}
