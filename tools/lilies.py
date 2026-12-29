@@ -52,7 +52,7 @@ def open_flower(x, y, s, rot=0, tilt=.78, look=0):
         a = face - 1.0 + i * .4; L = (34, 40, 43, 44, 41, 35)[i]; q = spine(x, y, a, L * s, .35 * (1 if i > 2 else -1), n=5)
         out.append(f'<path d="{smooth([p[:2] for p in q])}" fill="none" stroke="{BLUE}" stroke-width="{1.4*s:.1f}"/>'); anther(q[-1][0], q[-1][1], a + 1.45, s * 1.05)
     q = spine(x, y, face + .02, 56 * s, .2, n=5)
-    out.append(f'<path d="{smooth([p[:2] for p in q])}" fill="none" stroke="{BLUE}" stroke-width="{2.4*s:.1f}"/><circle cx="{q[-1][0]:.1f}" cy="{q[-1][1]:.1f}" r="{3.8*s:.1f}" fill="{BLUE}"/>')
+    out.append(f'<path d="{smooth([p[:2] for p in q])}" fill="none" stroke="{BLUE}" stroke-width="{2.4*s:.1f}"/><circle cx="{q[-1][0]:.1f}" cy="{q[-1][1]:.1f}" r="{3.8*s:.1f}" fill="{GOLD}"/>')
 def trumpet(x, y, s, ang):
     """Seen from the side; x, y is where the flower meets its stalk."""
     for off, b, L, W in ((-.16, -.9, 116, 26), (.16, .9, 116, 26)): blade(x, y, ang + off, L * s, W * s, b, PAPER, BLUE, 1.5 * s, peak=.68, base=.3, power=4, veins=1)
