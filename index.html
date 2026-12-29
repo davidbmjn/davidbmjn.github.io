@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Baumjohann</title>
 <meta name="description" content="David Baumjohann studies economics at the University of Münster and is interested in the retail business, especially luxury.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -13,60 +13,33 @@
 <body>
 <div class="wrap">
 <header>
-  <div class="name"><img src="lily.svg" alt="" width="156" height="200"><h1>David Baumjohann</h1></div>
+  <div class="name"><img src="img/lily.svg" alt="" width="156" height="200"><h1>David Baumjohann</h1></div>
   <p class="intro">I study economics at the University of Münster and spent the autumn of 2026 as an exchange student at UNC Wilmington in the US. I'm interested in the retail business, especially luxury.</p>
-  <nav class="links" aria-label="Contact"><a href="mailto:davidbaumjohann@gmx.de">Email</a><a href="https://www.linkedin.com/in/davidbaumjohann" rel="me noopener">LinkedIn</a><a href="https://github.com/davidbmjn" rel="me noopener">GitHub</a></nav>
+  <nav class="links" aria-label="CV and contact"><a href="cv.html">CV</a><a href="mailto:davidbaumjohann@gmx.de">Email</a><a href="https://www.linkedin.com/in/davidbaumjohann" rel="me noopener">LinkedIn</a><a href="https://github.com/davidbmjn" rel="me noopener">GitHub</a></nav>
 </header>
+</div>
+<picture class="blue"><source media="(max-width: 40rem)" srcset="img/blue-small.webp" width="900" height="520"><img src="img/blue-wide.webp" alt="" width="2880" height="640"></picture>
+<div class="wrap">
 <main>
   <section class="project" aria-labelledby="h-project">
     <h2 id="h-project">Projects</h2>
     <h3><a href="/luxury-price-gap/">Luxury Price Gap Monitor</a></h3>
     <p>Why does the same luxury watch cost more in New York than in Munich? I compared the list prices of 20 watches in six countries and split every gap into tax, exchange rate, US import duty and the part that stays unexplained.</p>
     <p class="soft">Python, SQL and JavaScript, built with Claude</p>
-    <h3>College Fed Challenge 2026</h3>
-    <p>Should the Federal Reserve raise interest rates? In this competition, student teams take the role of its rate-setting committee and defend a decision. Our team at UNC Wilmington recommended an increase of 0.25 percentage points: inflation was above target, while unemployment was close to its long-run level. I was on the data team and worked mainly on growth and energy prices.</p>
-    <p><a href="fed-challenge-2026-slides.pdf">Team slides</a> <span class="soft">(PDF, 35 pages, 5 MB)</span></p>
+    <h3><a href="fed-challenge.html">College Fed Challenge 2026</a></h3>
+    <p>Should the Federal Reserve raise interest rates? Our team at UNC Wilmington argued for an increase of 0.25 percentage points in the Fed's competition for undergraduates.</p>
   </section>
-
-  <section aria-labelledby="h-cv">
-    <h2 id="h-cv">Curriculum vitae</h2>
-    <h3 class="sub">Education</h3>
-    <dl class="cv">
-      <dt>Aug to Dec 2026</dt>
-      <dd><h3>University of North Carolina Wilmington, US</h3><p>Semester abroad in economics. GPA 4.0 out of 4.0, Chancellor's List.</p><p>Courses: econometrics, economics of growth and development, health economics, Fed Challenge.</p></dd>
-      <dt>Since Oct 2023</dt>
-      <dd><h3>University of Münster</h3><p>B.Sc. in Economics. Focus on finance, corporate finance, and supply chain and logistics management.</p></dd>
-      <dt>2015 to 2023</dt>
-      <dd><h3>Archigymnasium Soest</h3><p>Abitur with advanced courses in history and English.</p></dd>
-    </dl>
-    <h3 class="sub">Experience</h3>
-    <dl class="cv">
-      <dt>Oct 2025 to Jul 2026</dt>
-      <dd><h3>Manufactum (Otto Group), Waltrop</h3><p>Working student in quality management services.</p>
-        <ul>
-          <li>Developed an AI assistant that answers risk questions about sourcing countries</li>
-          <li>Drafted a proposal for a new returns process</li>
-          <li>Improved product listing and product data processes in the Censhare CMS, together with other teams</li>
-          <li>Prepared evaluations and management presentations in Excel and PowerPoint</li>
-        </ul></dd>
-      <dt>Jun 2024 to Jun 2025</dt>
-      <dd><h3>Münsteraner Börsenparkett e.V.</h3><p>Project management and communication for a student finance association.</p>
-        <ul>
-          <li>Built tools for managing the membership</li>
-          <li>Ran workshops and company presentations with consultancies and banks</li>
-          <li>Represented the association at the stock exchange associations' conference in Frankfurt</li>
-        </ul></dd>
-    </dl>
-    <h3 class="sub">Skills and interests</h3>
-    <dl class="cv">
-      <dt>Languages</dt><dd>German (native), English (C1), French (B2), Spanish (B2)</dd>
-      <dt>Software</dt><dd>Excel, PowerPoint, Word, Power BI, Visio</dd>
-      <dt>Certificates</dt><dd>Excel I and II (University of Münster), BVH stock exchange licence (Börsenführerschein)</dd>
-      <dt>Interests</dt><dd>Volleyball (fifth place at the U16 West German Championships), road cycling, stationery</dd>
-    </dl>
+  <section class="project" aria-labelledby="h-cv">
+    <h2 id="h-cv"><a href="cv.html">Curriculum vitae</a></h2>
+    <p>Economics in Münster, a semester in Wilmington and work in quality management at Manufactum.</p>
   </section>
+  <blockquote>
+    <p>Consider the lilies of the field, how they grow. They don’t toil, neither do they spin, yet I tell you that even Solomon in all his glory was not dressed like one of these.</p>
+    <footer>Matthew 6:28–29, World English Bible</footer>
+  </blockquote>
 </main>
 </div>
+<img class="field" src="img/lilies.svg" alt="" width="1440" height="400" loading="lazy">
 <footer><div class="wrap"><span class="soft">David Baumjohann, Münster</span><a href="impressum.html">Impressum &amp; Datenschutz</a></div></footer>
 </body>
 </html>
